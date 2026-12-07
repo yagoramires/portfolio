@@ -1,4 +1,4 @@
-import type { ProjectSlug, WorkSlug } from './projects';
+import type { WorkSlug } from './projects';
 
 export type Locale = 'pt' | 'en';
 
@@ -77,16 +77,6 @@ export type Content = {
     spotifyEmbed: string | null;
     games: { title: string; note: string; status: 'now' | 'next' }[];
   };
-  projetos: {
-    label: string;
-    heading: string;
-    codeLabel: string;
-    demoLabel: string;
-    codeAria: string;
-    demoAria: string;
-    noDemo: string;
-    items: Record<ProjectSlug, { description: string }>;
-  };
   stack: {
     label: string;
     heading: string;
@@ -110,10 +100,8 @@ export type Content = {
     dockCv: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    city: string;
     /** `{n}` = whole hours; used when Rio is behind London */
-    behindLondon: string;
-    asides: Record<'perfil' | 'servicos' | 'trabalhos' | 'projetos' | 'experiencia' | 'contato', string>;
+    asides: Record<'perfil' | 'servicos' | 'trabalhos' | 'experiencia' | 'contato', string>;
     /** `{n}` = year count */
     yearN: string;
     yearsIn: string;

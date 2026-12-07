@@ -68,11 +68,11 @@ export function Experiencia({ experiencia, ui, tools }: Props) {
       id="experiencia"
       aria-labelledby="experiencia-titulo"
       data-theme="dark"
-      data-chapter={`(02) ${experiencia.label}`}
+      data-chapter={`(04) ${experiencia.label}`}
       className="py-24 md:py-32"
     >
       <div className="gutter">
-        <SectionHeading index="02" label={experiencia.label} aside={ui.asides.experiencia} />
+        <SectionHeading index="04" label={experiencia.label} aside={ui.asides.experiencia} />
         <div className="grid items-center gap-6 lg:grid-cols-12">
         <h2
           id="experiencia-titulo"

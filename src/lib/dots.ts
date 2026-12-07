@@ -268,58 +268,6 @@ export const DRAWINGS: Record<string, (c: Ctx, p: Palette) => void> = {
     c.arc(880, 300, 24, 0, TAU);
     c.fill();
   },
-  // side projects, two frames each
-  cardsDown(c, { fg }) {
-    for (let k = 0; k < 5; k++) {
-      c.strokeStyle = fg;
-      box(c, 110 + k * 150, 170, 120, 180, 14);
-      c.globalAlpha = 0.35;
-      c.fillStyle = fg;
-      box(c, 126 + k * 150, 186, 88, 148, 8, true);
-      c.globalAlpha = 1;
-    }
-    c.fillStyle = fg;
-    c.fillRect(110, 430, 720, 12);
-  },
-  cardsUp(c, { fg, accent }) {
-    c.font = 'bold 72px sans-serif';
-    c.textAlign = 'center';
-    c.textBaseline = 'middle';
-    ['3', '5', '5', '8', '5'].forEach((v, k) => {
-      c.strokeStyle = c.fillStyle = k === 2 ? accent : fg;
-      box(c, 110 + k * 150, 170, 120, 180, 14);
-      c.fillText(v, 170 + k * 150, 262);
-    });
-    c.fillStyle = accent;
-    c.fillRect(110, 430, 520, 12);
-  },
-  calendar(c, { fg }) {
-    c.strokeStyle = fg;
-    for (let r = 0; r < 4; r++)
-      for (let k = 0; k < 6; k++) box(c, 120 + k * 125, 110 + r * 105, 105, 85, 10);
-  },
-  booked(c, { fg, accent }) {
-    for (let r = 0; r < 4; r++)
-      for (let k = 0; k < 6; k++) {
-        const on = (r * 6 + k) % 5 === 1;
-        c.strokeStyle = c.fillStyle = on ? accent : fg;
-        box(c, 120 + k * 125, 110 + r * 105, 105, 85, 10, on);
-      }
-  },
-  catalog(c, { fg }) {
-    for (let k = 0; k < 8; k++) card(c, 110 + (k % 4) * 190, 70 + Math.floor(k / 4) * 240, 170, 220, fg);
-  },
-  order(c, { fg, accent }) {
-    c.strokeStyle = fg;
-    box(c, 250, 50, 460, 500, 14);
-    for (let k = 0; k < 6; k++) {
-      c.fillStyle = fg;
-      c.fillRect(290, 110 + k * 55, 220, 14);
-      c.fillRect(600, 110 + k * 55, 70, 14);
-    }
-    c.fillStyle = accent;
-    box(c, 290, 450, 380, 60, 10, true);
-  },
 };
 
 /** Random points weighted by the drawing's alpha, coloured like the drawing; positions are 0..1. */

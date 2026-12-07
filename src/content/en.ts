@@ -4,7 +4,7 @@ export const en: Content = {
   meta: {
     title: 'Yago Ramires — Frontend Developer',
     description:
-      'Frontend developer with five years of experience in React, Next.js and TypeScript. Production platforms for the Paraná State Government and PUCPR.',
+      'Frontend developer since 2021, specialised in React, Next.js and TypeScript. Production platforms for universities, public school networks and healthcare.',
   },
   nav: {
     skipToContent: 'Skip to content',
@@ -17,7 +17,7 @@ export const en: Content = {
     eyebrow: 'Frontend Developer · Rio de Janeiro · Remote',
     nameTop: 'Yago',
     nameBottom: 'Ramires',
-    lead: 'Five years turning product into interface. Today I build and maintain education platforms for the Paraná State Government and PUCPR in Next.js and TypeScript.',
+    lead: 'Turning product into interface since 2021. Today, at Radhark Tech, I build and maintain production platforms for PUCPR and for public school networks in React, Next.js and TypeScript.',
   },
   perfil: {
     label: 'Profile',
@@ -26,7 +26,7 @@ export const en: Content = {
     pillars: [
       {
         title: 'Production product',
-        text: 'New features in Next.js and TypeScript applications consuming REST APIs, with React Query handling the data layer.',
+        text: 'New features in React 19, Next.js and Vite with SSR: TanStack Router and Query for data, React Hook Form and Zod for forms.',
       },
       {
         title: 'Maintenance and refactoring',
@@ -34,14 +34,14 @@ export const en: Content = {
       },
       {
         title: 'Automated testing',
-        text: 'Vitest for units and Playwright for end-to-end flows, covering the path users actually take.',
+        text: 'Vitest and Testing Library for units, Playwright for end-to-end flows, covering the path users actually take.',
       },
     ],
     stats: [
       { value: '{years}', unit: 'years', label: 'building for the web, since 2021' },
+      { value: '930+', unit: 'PRs', label: 'merged across web, mobile and design system' },
+      { value: '4', unit: 'platforms', label: 'in production, with real users' },
       { value: '+30%', label: 'team delivery capacity' },
-      { value: '2', unit: 'platforms', label: 'in production, with real users' },
-      { value: '6', unit: 'apps', label: 'of my own, shipped' },
     ],
   },
   experiencia: {
@@ -49,26 +49,38 @@ export const en: Content = {
     heading: 'Where I have been',
     items: [
       {
-        role: 'Mid-level Frontend Developer',
+        role: 'Frontend Software Engineer',
         company: 'Radhark Tech',
         period: 'Feb 2024 — present',
         mode: 'Remote',
-        stack: 'Next.js · React · TypeScript · Tailwind CSS · React Query',
+        stack: 'React · Next.js · TypeScript · Vite · TanStack · React Native · Storybook',
         bullets: [
-          'Helped raise the team delivery capacity by around 30%, working across several fronts at once.',
-          'Build and maintain Fluência Paraná, the Paraná State Government education platform, and Carreira Médica, from PUCPR.',
-          'Write tests with Vitest and Playwright and take part in code review across the team.',
+          'Carreira Médica (PUCPR): 750+ merged PRs in React 19 + Vite with SSR — LMS and course player, learning tracks, checkout, offers and paywall, events and certificates.',
+          'Azure AD B2C authentication, role-based routing and niche multi-tenancy; Lino design system components in React Aria and Storybook; React Native (Expo) mobile app.',
+          'Reading-fluency assessment (Fluência Paraná, Flui/FTD and Seduc-PI): 125+ PRs in Next.js covering test creation and delivery, results, role permissions, i18n and per-client theming.',
+          'Helped raise the team delivery capacity by around 30%, with Vitest and Testing Library tests and code review.',
         ],
       },
       {
-        role: 'Process automation',
-        company: 'D2B Representações',
-        period: '2021 — present',
-        mode: 'Remote, alongside main role',
-        stack: 'Automation · Systems integration · VBA',
+        role: 'Frontend Developer',
+        company: 'Freelance',
+        period: 'Jan 2022 — Feb 2024',
+        mode: 'Remote',
+        stack: 'React · Redux · React Hook Form · Tailwind CSS · Firebase',
         bullets: [
-          'Built automations that download invoice XML files from around six manufacturers, import the data and register orders on their own.',
-          'Developed VBA macros that cut hours of manual data entry per month from the admin routine.',
+          'E-learning platform with a newsletter: VIP content, free and premium courses, downloads, ratings and polls, plus an admin panel with per-class statistics.',
+          'Websites and interfaces for clients, focused on SEO and REST API integration.',
+        ],
+      },
+      {
+        role: 'Developer · Process automation',
+        company: 'D2B Representações',
+        period: 'Feb 2021 — present',
+        mode: 'Remote, alongside main role',
+        stack: 'React · TypeScript · Node.js · Fastify · Electron · Playwright',
+        bullets: [
+          'Built and maintain Faturamento D2B, a web and desktop (Electron) app that automates invoicing for 5 manufacturers: imports NF-e XML files, checks the order sheet and bills each invoice in the sales system.',
+          'Replaced an invoice-by-invoice process and cut hours of manual work per month. React and shadcn/ui interface, Fastify API, 500+ commits.',
         ],
       },
     ],
@@ -84,8 +96,8 @@ export const en: Content = {
       { title: 'Understand', text: 'What people need, and what done looks like.' },
       { title: 'Design', text: 'Figma screens and components before any code.' },
       { title: 'Architect', text: 'Data, state and APIs mapped out first.' },
-      { title: 'Build', text: 'Next.js and TypeScript, in small reviewed PRs.' },
-      { title: 'Test', text: 'Vitest and Playwright on the paths people use.' },
+      { title: 'Build', text: 'React, Next.js and TypeScript, in small reviewed PRs.' },
+      { title: 'Test', text: 'Vitest, Testing Library and Playwright on the paths people use.' },
       { title: 'Maintain', text: 'When something breaks, I fix it. Then keep improving.' },
     ],
   },
@@ -97,11 +109,23 @@ export const en: Content = {
     items: {
       carreira: {
         meta: 'PUCPR · Built at Radhark Tech',
-        description: 'Medical-career platform from PUCPR, with content and learning tracks for students and doctors.',
+        description: 'PUCPR continuing education for doctors: courses, learning tracks, events, certificates and subscriptions, on web and mobile.',
+      },
+      tasafe: {
+        meta: 'Healthtech · Built at Radhark Tech',
+        description: 'Online health-plan quotes: tell it who the plan is for and get the price in minutes.',
       },
       aira: {
-        meta: 'Google Cloud · Open-source contribution',
-        description: 'Open-source experiment by Google Cloud education engineers that helps teachers spot reading gaps.',
+        meta: 'Fluência Paraná · Built at Radhark Tech',
+        description: 'AI reading-fluency assessment on Google Cloud open-source foundations: students read aloud and the platform points out reading gaps.',
+      },
+      flui: {
+        meta: 'FTD Educação · Built at Radhark Tech',
+        description: 'AI reading-fluency diagnostics for FTD: the examiner records each student reading and gets reports and recovery guides.',
+      },
+      'rad-poker': {
+        meta: 'Web · My own',
+        description: 'Scrum poker for remote team estimation: room, voting and synchronised reveal.',
       },
       yield: {
         meta: 'macOS and Windows · My own',
@@ -110,10 +134,6 @@ export const en: Content = {
       pump: {
         meta: 'PWA · My own',
         description: 'Workout and diet on the phone. No account, and the data never leaves the device.',
-      },
-      neyhub: {
-        meta: 'macOS · My own',
-        description: 'A store and hub for my menu bar apps: install, update and use each one in one place.',
       },
     },
   },
@@ -138,39 +158,19 @@ export const en: Content = {
     spotifyEmbed: null,
     games: [],
   },
-  projetos: {
-    label: 'Side projects',
-    heading: 'Things I built on my own',
-    codeLabel: 'Code',
-    demoLabel: 'Demo',
-    codeAria: '{project} source code on GitHub',
-    demoAria: '{project} live demo',
-    noDemo: 'No public demo',
-    items: {
-      'rad-poker': {
-        description: 'Scrum poker for remote team estimation: room, voting and synchronised reveal.',
-      },
-      'barber-shop': {
-        description: 'Booking system for a barber shop, covering services, time slots and customers.',
-      },
-      d2b: {
-        description: 'Sales platform with a catalogue per manufacturer, per-customer discounts and order generation.',
-      },
-    },
-  },
   stack: {
     label: 'Stack',
     heading: 'What I work with',
     groups: [
       { title: 'Languages', items: ['TypeScript', 'JavaScript (ES6+)'] },
-      { title: 'Frameworks', items: ['Next.js', 'React', 'React Native'] },
-      { title: 'Interface', items: ['Tailwind CSS', 'styled-components', 'shadcn/ui', 'Material UI', 'SASS'] },
+      { title: 'Frameworks', items: ['React', 'Next.js', 'Vite', 'React Native (Expo)'] },
+      { title: 'Interface', items: ['Tailwind CSS', 'shadcn/ui', 'Radix UI', 'React Aria', 'Storybook', 'styled-components', 'Material UI'] },
       {
         title: 'State and data',
-        items: ['React Query', 'Context API', 'Redux', 'Zustand', 'REST APIs', 'Firebase', 'Supabase', 'Prisma'],
+        items: ['TanStack Query', 'TanStack Router', 'React Hook Form', 'Zod', 'Redux', 'Zustand', 'REST APIs', 'Firebase', 'Supabase'],
       },
-      { title: 'Testing', items: ['Vitest', 'Playwright', 'Testing Library'] },
-      { title: 'Tooling', items: ['Git', 'Docker', 'Vercel', 'Figma', 'Storybook', 'CI/CD'] },
+      { title: 'Testing', items: ['Vitest', 'Testing Library', 'Playwright', 'Jest'] },
+      { title: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Vercel', 'CI/CD', 'Figma', 'Sentry', 'Claude Code'] },
     ],
   },
   contato: {
@@ -196,13 +196,10 @@ export const en: Content = {
     dockCv: 'CV',
     ctaPrimary: "Let's talk",
     ctaSecondary: 'See the work',
-    city: 'Rio de Janeiro',
-    behindLondon: '{n} hours behind London',
     asides: {
       perfil: 'Rio de Janeiro, working remotely',
       servicos: 'Day to day',
       trabalhos: 'Team and personal',
-      projetos: 'Built on my own',
       experiencia: 'Since 2021',
       contato: 'Rio de Janeiro, BRT (UTC−3)',
     },

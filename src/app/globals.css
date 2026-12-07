@@ -236,12 +236,6 @@ html:not(.is-loaded) .hero-lead-in {
 html.is-loaded .hero-lead-in {
   animation: hero-lead-in 0.9s var(--ease-out-expo) 0.75s backwards;
 }
-html:not(.is-loaded) .location-in {
-  opacity: 0;
-}
-html.is-loaded .location-in {
-  animation: location-in 1.2s var(--ease-out-expo) 0.45s backwards;
-}
 .logo-dots i {
   display: block;
   width: 0.36em;
@@ -293,12 +287,6 @@ html.is-loaded .logo-dots i {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-@keyframes location-in {
-  from {
-    opacity: 0;
-    transform: translate(-100%);
   }
 }
 @keyframes logo-dot-in {

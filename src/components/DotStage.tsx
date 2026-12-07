@@ -8,15 +8,13 @@ import { onFrame, prefersReducedMotion } from '@/lib/motion';
 const N = GRID_W * GRID_H; // 64,000 dots, one per cell of a work image
 const MORPH_S = 0.8;
 const DOT_PX = 1.5;
-const PAIR_MS = 3200;
 const SOFTWARE_GL = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 
 const LIGHT: Palette = { fg: '#121110', accent: '#2b4fff' };
 const DARK: Palette = { fg: '#f0ebe3', accent: '#9aa6ff' };
-const ON_ACCENT: Palette = { fg: '#f0ebe3', accent: '#121110' };
 
 type Shape = { to: Float32Array; color: Float32Array; slot: string; grid?: boolean; clip?: string; scale?: number; over?: boolean };
-type Stage = { el: string; forms?: Shape[]; pairs?: Shape[][] };
+type Stage = { el: string; forms: Shape[] };
 
 const VERT = /* glsl */ `
 precision highp float;
@@ -58,8 +56,8 @@ void main() {
 const yieldFrame = () => new Promise((r) => setTimeout(r));
 
 /**
- * Dot layer for the pinned sections: illustrations for "what I do" and the process, full-bleed work images, the open
- * side-project card. Dots swirl between shapes in 0.8s and part around the pointer. Hands over to and from the
+ * Dot layer for the pinned sections: illustrations for "what I do" and the process, full-bleed work images.
+ * Dots swirl between shapes in 0.8s and part around the pointer. Hands over to and from the
  * portrait layer's forms at the about and experience slots.
  */
 export function DotStage() {
@@ -95,14 +93,6 @@ export function DotStage() {
         { el: '#servicos', forms: await drawn(['product', 'refactor', 'coverage'], LIGHT, '.services-slot') },
         { el: '#processo', forms: await drawn(['call', 'wireframe', 'system', 'code', 'checklist', 'pulse'], DARK, '.process-slot') },
         { el: '#trabalhos', forms: images },
-        {
-          el: '#projetos',
-          pairs: [
-            await drawn(['cardsDown', 'cardsUp'], ON_ACCENT, '.as-panel.is-open .apps-slot', true),
-            await drawn(['calendar', 'booked'], ON_ACCENT, '.as-panel.is-open .apps-slot', true),
-            await drawn(['catalog', 'order'], ON_ACCENT, '.as-panel.is-open .apps-slot', true),
-          ],
-        },
       ];
       if (disposed) return;
 
@@ -214,24 +204,14 @@ export function DotStage() {
       };
       const homeForm = () => ((document.querySelector('#servicos')?.getBoundingClientRect().top ?? 0) > 0 ? home.above : home.below);
 
-      let pairIndex = -1;
-      let pairSince = 0;
-      const current = (now: number): { key: string; shape: Shape } | null => {
+      const current = (): { key: string; shape: Shape } | null => {
         const vh = innerHeight;
         for (const st of stages) {
           const el = document.querySelector<HTMLElement>(st.el);
           const r = el?.getBoundingClientRect();
           if (!el || !r || r.top > vh * 0.5 || r.bottom < vh * 0.5) continue;
           const i = Number(el.dataset.index ?? 0);
-          if (st.pairs) {
-            if (i !== pairIndex) {
-              pairIndex = i;
-              pairSince = now;
-            }
-            const half = Math.floor((now - pairSince) / PAIR_MS) % 2;
-            return { key: `${st.el}-${i}-${half}`, shape: st.pairs[i][half] };
-          }
-          return { key: `${st.el}-${i}`, shape: st.forms![Math.min(i, st.forms!.length - 1)] };
+          return { key: `${st.el}-${i}`, shape: st.forms[Math.min(i, st.forms.length - 1)] };
         }
         return null;
       };
@@ -240,7 +220,7 @@ export function DotStage() {
       stop = onFrame((now) => {
         const dt = Math.min(0.1, (now - last) / 1000);
         last = now;
-        let target = current(now);
+        let target = current();
         if (target && !key) {
           startFrom(homeForm(), target.shape);
           key = target.key;

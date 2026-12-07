@@ -96,7 +96,6 @@ export default async function LocaleLayout({
             { href: '#perfil', label: content.perfil.label },
             { href: '#servicos', label: content.servicos.label },
             { href: '#trabalhos', label: content.trabalhos.label },
-            { href: '#projetos', label: content.projetos.label },
             { href: '#experiencia', label: content.experiencia.label },
             { href: '#contato', label: content.contato.label },
           ]}

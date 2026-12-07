@@ -1,6 +1,6 @@
 # Portfólio — Yago Ramires
 
-Página única bilíngue (PT/EN) com a experiência, os trabalhos e os projetos pessoais de Yago Ramires, desenvolvedor frontend.
+Página única bilíngue (PT/EN) com a experiência e os trabalhos em produção de Yago Ramires, desenvolvedor frontend.
 
 **No ar:** https://portfolio-2023-sage.vercel.app
 
@@ -26,7 +26,7 @@ npm run dev
 
 ## Editando o conteúdo
 
-Todo o texto vive em `src/content/pt.ts` e `src/content/en.ts`, ambos tipados por `Content` em `src/content/types.ts`. Se uma chave faltar em um dos idiomas, o build falha. Os dados de trabalhos e projetos ficam em `src/content/projects.ts`, compartilhados pelos dois idiomas.
+Todo o texto vive em `src/content/pt.ts` e `src/content/en.ts`, ambos tipados por `Content` em `src/content/types.ts`. Se uma chave faltar em um dos idiomas, o build falha. Os dados dos trabalhos (nome, link e print) ficam em `src/content/projects.ts`, compartilhados pelos dois idiomas.
 
 ## Estrutura
 
